@@ -1,28 +1,13 @@
 {% extends 'base.html' %}
-{% block title %}Orders{% endblock %}
+{% block title %}Home Page{% endblock %}
 {% block content %}
-<div class="row">
-    {% for i in cards %}
-    <div class="col-md-3 mb-3">
-      <div class="card mt-3">
-        <img src="{{url_for('static',filename=i.ipath)}}" 
-             style="width: 100%; height: 300px; object-fit: cover;" 
-             class="img-fluid card-img-top rounded-top" 
-             alt="...">
-        <div class="card-body">
-          <h5 class="card-title d-inline-block">{{ i.pname }}</h5>
-          <h5 class="d-inline-block float-end">₹{{ i.price }}</h5>
-          <p class="card-text">{{ i.desc }}</p>
-          <p class="card-text">Seller: {{ i.name }}</p>
-          <div class="d-inline-block">
-            <form action="#" method="post">
-              <a href="/admin/edit/{{ i.id }}" type="submit" class="btn btn-primary">EDIT</a>
-              <a href="/admin/delete/{{ i.id }}" type="submit" class="btn btn-danger">DELETE</a>
-            </form>
-          </div>  
-        </div>
+    <h1>{% if admin %}All Orders{% else %}My Orders{% endif %}</h1>
+    {% for o in orders %}
+      <div>
+        <strong>Order #{{ o.id }}</strong> - {{ o.user_name }} - {{ o.items }} - {{ o.status }} - {{ o.created_at }}
       </div>
-    </div>
+    {% else %}
+      <p>No orders</p>
     {% endfor %}
-</div>
+    <a href="{{ url_for('home') }}">Home</a>
 {% endblock %}

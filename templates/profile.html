@@ -1,5 +1,24 @@
-{% extends 'base.html' %}
-{% block title %}My Profile{% endblock %}
-{% block content %}
 
-{% endblock %}
+<!doctype html>
+<html>
+  <body>
+    <h1>Profile: {{ user.name }}</h1>
+    <p>Role: {{ user.role }}</p>
+
+    <h2>Your Products</h2>
+    {% for p in products %}
+      <div>{{ p.pname }} - ₹{{ p.price }}</div>
+    {% else %}
+      <p>No products</p>
+    {% endfor %}
+
+    <h2>Your Orders</h2>
+    {% for o in orders %}
+      <div>{{ o.created_at }} - {{ o.items }} - {{ o.status }}</div>
+    {% else %}
+      <p>No orders</p>
+    {% endfor %}
+
+    <a href="{{ url_for('home') }}">Home</a>
+  </body>
+</html>
